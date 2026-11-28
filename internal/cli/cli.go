@@ -14,6 +14,7 @@ const (
 
 type Args struct {
 	Host string
+	Top int
 }
 
 type UnexpectedArgsError struct {
@@ -29,6 +30,8 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	flagSet := flag.NewFlagSet(binName, flag.ContinueOnError)
 	flagSet.SetOutput(writer)
 
+	top := flagSet.Int("t", 0, "Scan the most commons ports")
+
 	err := flagSet.Parse(args)
 	if err != nil {
 		return Args{}, err
@@ -40,5 +43,6 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	}
 
 	host := flagSet.Arg(0)
-	return Args{Host: host}, nil
+	return Args{Host: host, Top: *top}, nil
 }
+
