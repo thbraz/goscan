@@ -18,7 +18,7 @@ func main() {
 		os.Exit(exitCodeFor(err))
 	}
 
-	results := scanner.Scan(args.Host)
+	results := scanner.Scan(args.Host, args.Top)
 
 	for _, v := range results {
 		if v.Open {

@@ -17,12 +17,13 @@ type DialResult struct {
 	Open bool
 }
 
-func Scan(host string) []DialResult {
+func Scan(host string, topPort int) []DialResult {
 	results := make([]DialResult, maxPort)
 	sem := make(chan struct{}, 500)
+	topPort = validTopPort(topPort)
 
 	var wg sync.WaitGroup
-	for port := minPort; port <= maxPort; port++ {
+	for port := minPort; port <= topPort; port++ {
 		sem <- struct{}{}
 		
 		wg.Go(func() {
@@ -45,4 +46,16 @@ func probePort(host string, port int) DialResult {
 	}
 
 	return DialResult{Port: port, Open: open}
+}
+
+func validTopPort(topPort int) int {
+	if topPort == 0 {
+		return maxPort
+	}
+
+	if topPort >= 1 && topPort <= maxPort {
+		return topPort
+	}
+
+	return 0
 }
