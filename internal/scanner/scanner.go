@@ -18,12 +18,11 @@ type DialResult struct {
 	Open bool
 }
 
-func Run(host string, top int) ([]DialResult, float64) {
+func Run(host string, top int) ([]DialResult, time.Duration) {
 	start := time.Now()
 	results := scan(host, top)
-	end := time.Now()
-	
-	return results, end.Sub(start).Seconds()
+
+	return results, time.Since(start)
 }
 
 func scan(host string, topPort int) []DialResult {

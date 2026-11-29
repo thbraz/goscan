@@ -16,7 +16,7 @@ func main() {
 
 	results, timeElapsed := scanner.Run(args.Host, args.Top)
 	cli.ShowResults(os.Stdout, results)
+	
 	fmt.Println()
-
-	fmt.Printf("Time elapsed: %.2f seconds\n", timeElapsed)
+	cli.PrintTimeElapsed(os.Stderr, timeElapsed)
 }

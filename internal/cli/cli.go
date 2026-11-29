@@ -1,12 +1,13 @@
 package cli
 
 import (
-	"fmt"
-	"flag"
-	"io"
-	"slices"
 	"errors"
+	"flag"
+	"fmt"
+	"io"
 	"os"
+	"slices"
+	"time"
 
 	"github.com/thbraz/goscan/internal/scanner"
 )
@@ -59,4 +60,8 @@ func Report(err error) int {
 	}
 
 	return 2
+}
+
+func PrintTimeElapsed(writer io.Writer, timeElapsed time.Duration) {
+	fmt.Fprintf(writer ,"Time elapsed: %.2f seconds\n", timeElapsed.Seconds())
 }
