@@ -5,6 +5,8 @@ import (
 	"flag"
 	"io"
 	"slices"
+	"errors"
+	"os"
 
 	"github.com/thbraz/goscan/internal/scanner"
 )
@@ -44,4 +46,17 @@ func ShowResults(writer io.Writer, results []scanner.DialResult) {
 			fmt.Fprintf(writer, "Porta %-5d OPEN\n", res.Port)
 		}
 	}
+}
+
+func Report(err error) int {
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
+
+	errAs, ok := errors.AsType[*UnexpectedArgsError](err)
+	if ok {
+		fmt.Fprintln(os.Stderr, errAs)
+	}
+
+	return 2
 }
