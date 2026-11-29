@@ -2,10 +2,8 @@ package cli
 
 import (
 	"flag"
-	"fmt"
 	"io"
 	"slices"
-	"strings"
 )
 
 const (
@@ -16,15 +14,6 @@ type Args struct {
 	Host string
 	Top int
 }
-
-type UnexpectedArgsError struct {
-	LeftoverArgs []string
-}
-
-func (e *UnexpectedArgsError) Error() string {
-    return fmt.Sprintf("unexpected arguments: %s", strings.Join(e.LeftoverArgs, ", "))
-}
-
 
 func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	flagSet := flag.NewFlagSet(binName, flag.ContinueOnError)
@@ -45,4 +34,3 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	host := flagSet.Arg(0)
 	return Args{Host: host, Top: *top}, nil
 }
-
