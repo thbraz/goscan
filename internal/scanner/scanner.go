@@ -4,6 +4,7 @@ import (
 	"net"
 	"strconv"
 	"sync"
+	"time"
 )
 
 const (
@@ -17,7 +18,15 @@ type DialResult struct {
 	Open bool
 }
 
-func Scan(host string, topPort int) []DialResult {
+func Run(host string, top int) ([]DialResult, float64) {
+	start := time.Now()
+	results := scan(host, top)
+	end := time.Now()
+	
+	return results, end.Sub(start).Seconds()
+}
+
+func scan(host string, topPort int) []DialResult {
 	results := make([]DialResult, maxPort)
 	sem := make(chan struct{}, 500)
 	topPort = validTopPort(topPort)
