@@ -1,11 +1,15 @@
 package cli
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
+	"os"
 	"slices"
-	"strings"
+	"time"
+
+	"github.com/thbraz/goscan/internal/scanner"
 )
 
 const (
@@ -16,15 +20,6 @@ type Args struct {
 	Host string
 	Top int
 }
-
-type UnexpectedArgsError struct {
-	LeftoverArgs []string
-}
-
-func (e *UnexpectedArgsError) Error() string {
-    return fmt.Sprintf("unexpected arguments: %s", strings.Join(e.LeftoverArgs, ", "))
-}
-
 
 func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	flagSet := flag.NewFlagSet(binName, flag.ContinueOnError)
@@ -46,3 +41,27 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	return Args{Host: host, Top: *top}, nil
 }
 
+func ShowResults(writer io.Writer, results []scanner.DialResult) {
+	for _, res := range results {
+		if res.Open {
+			fmt.Fprintf(writer, "Porta %-5d OPEN\n", res.Port)
+		}
+	}
+}
+
+func Report(err error) int {
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
+
+	errAs, ok := errors.AsType[*UnexpectedArgsError](err)
+	if ok {
+		fmt.Fprintln(os.Stderr, errAs)
+	}
+
+	return 2
+}
+
+func PrintTimeElapsed(writer io.Writer, timeElapsed time.Duration) {
+	fmt.Fprintf(writer ,"Time elapsed: %.2f seconds\n", timeElapsed.Seconds())
+}
