@@ -19,12 +19,7 @@ func main() {
 	}
 
 	results := scanner.Scan(args.Host, args.Top)
-
-	for _, v := range results {
-		if v.Open {
-			fmt.Printf("%+v \n", v)
-		}
-	}
+	cli.ShowResults(os.Stdout, results)
 
 	t := time.Now()
 	fmt.Println()

@@ -1,9 +1,12 @@
 package cli
 
 import (
+	"fmt"
 	"flag"
 	"io"
 	"slices"
+
+	"github.com/thbraz/goscan/internal/scanner"
 )
 
 const (
@@ -33,4 +36,12 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 
 	host := flagSet.Arg(0)
 	return Args{Host: host, Top: *top}, nil
+}
+
+func ShowResults(writer io.Writer, results []scanner.DialResult) {
+	for _, res := range results {
+		if res.Open {
+			fmt.Fprintf(writer, "Porta %-5d OPEN\n", res.Port)
+		}
+	}
 }
