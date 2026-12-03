@@ -18,7 +18,7 @@ func TestParseArgsOk(t *testing.T) {
 		{
 			name: "flag provided",
 			args: []string{"127.0.0.1"},
-			exp:  Args{Host: "127.0.0.1"},
+			exp:  Args{Host: "127.0.0.1", Top: 0, Timeout: 1},
 		},
 	}
 

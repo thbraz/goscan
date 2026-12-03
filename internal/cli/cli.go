@@ -19,13 +19,15 @@ const (
 type Args struct {
 	Host string
 	Top int
+	Timeout int
 }
 
 func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	flagSet := flag.NewFlagSet(binName, flag.ContinueOnError)
 	flagSet.SetOutput(writer)
 
-	top := flagSet.Int("t", 0, "Scan the most commons ports")
+	top := flagSet.Int("p", 0, "Scan the most commons ports")
+	timeout := flagSet.Int("t", 1, "Define timeout of connection")
 
 	err := flagSet.Parse(args)
 	if err != nil {
@@ -38,7 +40,7 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	}
 
 	host := flagSet.Arg(0)
-	return Args{Host: host, Top: *top}, nil
+	return Args{Host: host, Top: *top, Timeout: *timeout}, nil
 }
 
 func ShowResults(writer io.Writer, results []scanner.DialResult) {
