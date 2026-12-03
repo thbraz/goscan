@@ -26,8 +26,8 @@ func ParseArgs(args []string, writer io.Writer) (Args, error) {
 	flagSet := flag.NewFlagSet(binName, flag.ContinueOnError)
 	flagSet.SetOutput(writer)
 
-	top := flagSet.Int("t", 0, "Scan the most commons ports")
-	timeout := flagSet.Int("s", 1, "Define timeout of connection")
+	top := flagSet.Int("p", 0, "Scan the most commons ports")
+	timeout := flagSet.Int("t", 1, "Define timeout of connection")
 
 	err := flagSet.Parse(args)
 	if err != nil {
