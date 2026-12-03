@@ -14,7 +14,7 @@ func main() {
 		os.Exit(cli.Report(err))
 	}
 
-	results, timeElapsed := scanner.Run(args.Host, args.Top)
+	results, timeElapsed := scanner.Run(args.Host, args.Top, args.Timeout)
 	cli.ShowResults(os.Stdout, results)
 	
 	fmt.Println()

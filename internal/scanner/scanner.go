@@ -18,14 +18,14 @@ type DialResult struct {
 	Open bool
 }
 
-func Run(host string, top int) ([]DialResult, time.Duration) {
+func Run(host string, top int, timeout int) ([]DialResult, time.Duration) {
 	start := time.Now()
-	results := scan(host, top)
+	results := scan(host, top, (time.Second * time.Duration(timeout)))
 
 	return results, time.Since(start)
 }
 
-func scan(host string, topPort int) []DialResult {
+func scan(host string, topPort int, timeout time.Duration) []DialResult {
 	results := make([]DialResult, maxPort)
 	sem := make(chan struct{}, 500)
 	topPort = validTopPort(topPort)
@@ -36,7 +36,7 @@ func scan(host string, topPort int) []DialResult {
 		
 		wg.Go(func() {
 			defer func() { <-sem }()
-			results[port-1] = probePort(host, port)
+			results[port-1] = probePort(host, port, timeout)
 		})
 	}
 	wg.Wait()
@@ -44,10 +44,10 @@ func scan(host string, topPort int) []DialResult {
 	return results
 }
 
-func probePort(host string, port int) DialResult {
+func probePort(host string, port int, timeout time.Duration) DialResult {
 	addr := net.JoinHostPort(host, strconv.Itoa(port))
 
-	conn, err := net.Dial(dialNetworkTCP, addr)
+	conn, err := net.DialTimeout(dialNetworkTCP, addr, timeout)
 	open := err == nil
 	if open {
 		conn.Close()
