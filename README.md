@@ -21,19 +21,20 @@ Learn hands-on:
 
 - TCP port scan of a single host
 - Up to 500 simultaneous connections
-- Port limit with `-t` (e.g. `-t 1024` scans ports 1 to 1024)
+- Port limit with `-p` (e.g. `-p 1024` scans ports 1 to 1024)
+- Connection timeout with `-t` (e.g. `-t 1` define timeout to 1 second)
 - Shows open ports and total elapsed time
 
 ## Usage
 
 ```bash
-goscan [-t N] <host>
+goscan [-p N] [-t N] <host>
 ```
 
 Example:
 
 ```bash
-goscan -t 1024 127.0.0.1
+goscan -p 1024 -t 1 127.0.0.1
 ```
 
 ## How it works
@@ -60,7 +61,7 @@ On every push to `main`, GitHub Actions builds the project and runs the tests.
 
 ## Next steps
 
-- [ ] Connection timeout
+- [X] Connection timeout
 - [ ] Port ranges and lists
 - [ ] JSON output
 - [ ] Scan types, such as SYN scan (`-sS`)
