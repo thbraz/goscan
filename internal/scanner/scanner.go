@@ -9,8 +9,8 @@ import (
 
 const (
 	dialNetworkTCP = "tcp"
-	maxPort = 65536
-	minPort = 1
+	maxPort        = 65536
+	minPort        = 1
 )
 
 type DialResult struct {
@@ -33,7 +33,7 @@ func scan(host string, topPort int, timeout time.Duration) []DialResult {
 	var wg sync.WaitGroup
 	for port := minPort; port <= topPort; port++ {
 		sem <- struct{}{}
-		
+
 		wg.Go(func() {
 			defer func() { <-sem }()
 			results[port-1] = probePort(host, port, timeout)

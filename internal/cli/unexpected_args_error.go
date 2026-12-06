@@ -10,5 +10,5 @@ type UnexpectedArgsError struct {
 }
 
 func (e *UnexpectedArgsError) Error() string {
-    return fmt.Sprintf("unexpected arguments: %s", strings.Join(e.LeftoverArgs, ", "))
+	return fmt.Sprintf("unexpected arguments: %s", strings.Join(e.LeftoverArgs, ", "))
 }

@@ -17,8 +17,8 @@ const (
 )
 
 type Args struct {
-	Host string
-	Top int
+	Host    string
+	Top     int
 	Timeout int
 }
 
@@ -65,5 +65,5 @@ func Report(err error) int {
 }
 
 func PrintTimeElapsed(writer io.Writer, timeElapsed time.Duration) {
-	fmt.Fprintf(writer ,"Time elapsed: %.2f seconds\n", timeElapsed.Seconds())
+	fmt.Fprintf(writer, "Time elapsed: %.2f seconds\n", timeElapsed.Seconds())
 }
