@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
-	
+
 	"github.com/thbraz/goscan/internal/cli"
 	"github.com/thbraz/goscan/internal/scanner"
 )
@@ -16,7 +16,7 @@ func main() {
 
 	results, timeElapsed := scanner.Run(args.Host, args.Top, args.Timeout)
 	cli.ShowResults(os.Stdout, results)
-	
+
 	fmt.Println()
 	cli.PrintTimeElapsed(os.Stderr, timeElapsed)
 }
