@@ -8,7 +8,14 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
     steps:
     - uses: actions/checkout@v6
 
@@ -18,8 +25,27 @@ jobs:
         go-version-file: 'go.mod'
         cache: false
 
+    - name: Format
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        unformatted=$(gofmt -l .)
+        if [ -n "$unformatted" ]; then
+          echo "Files not formatted with gofmt:"
+          echo "$unformatted"
+          exit 1
+        fi
+
+    - name: Vet
+      run: go vet ./...
+
     - name: Build
       run: go build -v ./...
 
+    - name: Test (race)
+      if: runner.os == 'Linux'
+      run: go test -v -race ./...
+
     - name: Test
+      if: runner.os != 'Linux'
       run: go test -v ./...
